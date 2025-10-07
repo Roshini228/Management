@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Movement: {{ movement.movement_id }}</h2>
+  <dl class="row">
+    <dt class="col-sm-3">Time</dt><dd class="col-sm-9">{{ movement.timestamp }}</dd>
+    <dt class="col-sm-3">Product</dt><dd class="col-sm-9">{{ movement.product_id }} - {{ movement.product.name }}</dd>
+    <dt class="col-sm-3">From</dt><dd class="col-sm-9">{{ movement.from_location or '-' }}</dd>
+    <dt class="col-sm-3">To</dt><dd class="col-sm-9">{{ movement.to_location or '-' }}</dd>
+    <dt class="col-sm-3">Quantity</dt><dd class="col-sm-9">{{ movement.qty }}</dd>
+  </dl>
+  <a class="btn btn-secondary" href="{{ url_for('movements') }}">Back</a>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Balance Report</h2>
+  <p>Grid view with Product — Warehouse — Qty</p>
+  <table class="table table-bordered">
+    <thead><tr><th>Product</th><th>Warehouse</th><th>Qty</th></tr></thead>
+    <tbody>
+      {% if rows %}
+        {% for r in rows %}
+          <tr>
+            <td>{{ r.product_id }} — {{ r.product_name }}</td>
+            <td>{{ r.location_id }} — {{ r.location_name }}</td>
+            <td>{{ r.qty }}</td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="3" class="text-center">No balances (no movements recorded)</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+{% endblock %}

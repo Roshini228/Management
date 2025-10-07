@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Record Movement</h2>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Product</label>
+      <select class="form-select" name="product_id" required>
+        <option value="">-- choose product --</option>
+        {% for p in products %}
+          <option value="{{ p.product_id }}">{{ p.product_id }} - {{ p.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label class="form-label">From Location (leave blank if incoming)</label>
+        <select class="form-select" name="from_location">
+          <option value="">-- none --</option>
+          {% for l in locations %}
+            <option value="{{ l.location_id }}">{{ l.location_id }} - {{ l.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col">
+        <label class="form-label">To Location (leave blank if outgoing)</label>
+        <select class="form-select" name="to_location">
+          <option value="">-- none --</option>
+          {% for l in locations %}
+            <option value="{{ l.location_id }}">{{ l.location_id }} - {{ l.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-3 mt-3">
+      <label class="form-label">Quantity</label>
+      <input class="form-control" name="qty" type="number" min="1" value="1" required>
+    </div>
+
+    <button class="btn btn-primary">Record</button>
+    <a class="btn btn-secondary" href="{{ url_for('movements') }}">Cancel</a>
+  </form>
+{% endblock %}

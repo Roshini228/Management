@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="p-4 bg-light rounded">
+    <h1>Inventory Management</h1>
+    <p>Use the navigation to manage products, locations and movements.</p>
+    <hr>
+    <p>
+      Quick links:
+      <a class="btn btn-sm btn-primary" href="{{ url_for('add_product') }}">Add Product</a>
+      <a class="btn btn-sm btn-primary" href="{{ url_for('add_location') }}">Add Location</a>
+      <a class="btn btn-sm btn-primary" href="{{ url_for('add_movement') }}">Add Movement</a>
+    </p>
+  </div>
+{% endblock %}
